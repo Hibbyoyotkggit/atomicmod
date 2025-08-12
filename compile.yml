@@ -1,0 +1,24 @@
+name: Build tweak for iOS
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Instalar Theos
+      run: |
+        git clone --recursive https://github.com/theos/theos.git ~/theos
+    - name: Compilar tweak
+      env:
+        THEOS: ~/theos
+      run: |
+        make package
+    - name: Guardar artefacto
+      uses: actions/upload-artifact@v3
+      with:
+        name: tweak-build
+        path: packages/*.deb
